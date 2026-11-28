@@ -1,12 +1,22 @@
 # quantum-future-feedback-hardware
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22099859.svg)](https://doi.org/10.5281/zenodo.22099859)
 
 Code, count data, pre-registered plans and machine-checkable gates for the
 hardware campaigns of the future-referential feedback series.
 
-> **Paper VII — One round is enough: certified entanglement-breaking indices
+> **Certified entanglement-breaking index of a repeated-interaction channel
 > from single-round tomography**
-> Eran Kopel (Tel Aviv University) — submitted to *Physical Review A*
+> Eran Kopel (Tel Aviv University), submitted to *Physica Scripta*
+> (manuscript PHYSSCR-157679, revision 1)
+
+Release `v1.0.0` accompanied an earlier, longer manuscript of the same work
+("Paper VII"). Release `v1.1.0` adds everything the revised manuscript needs:
+the full certification code (two-sided brackets, both forms of the remainder),
+the regenerated certified tables, the analyses added in revision, and the
+figure script. No data file of `v1.0.0` was changed; the only new data file is
+`data/sim_probabilities.json`, plus the result files written by the new
+scripts.
 
 Companion to [`quantum-future-feedback`](https://github.com/erankopel/quantum-future-feedback),
 which carries the theory and machine-verified certificates of Papers I and II.
@@ -31,7 +41,7 @@ seconds of quantum processor time in total.
 | `data/` | One JSON per hardware job and per analysis, the stability ledger, gauge-invariant gate-set outputs and bootstraps, and the fitted cost models |
 | `calibration/` | Device calibration snapshot and the QPU-second ledgers for all three windows |
 | `figures/` | Figure-generation scripts for the paper |
-| `tools/` | Cost-model refits, the power and sensitivity studies, the relaxation fit and the report generator |
+| `tools/` | The certification and revision analyses of the Physica Scripta manuscript (`paperA_*.py`, `paperB_checks.py`, `sim_probs.py`), cost-model refits, the power and sensitivity studies, the relaxation fit and the report generator |
 
 ## Reproducing the paper's numbers
 
@@ -44,20 +54,72 @@ python gates/gate_validate.py               # GATE GCORE: re-derives the paper's
                                             # recorded numbers from stored counts and
                                             # exits non-zero if they do not reproduce
 python gates/w3_gate_unittest.py            # the decision gate, 6 synthetic cases x 8 seeds
-python tools/w3_relaxation_fit.py           # the post-recalibration relaxation, tau = 13.8 min
-python tools/w3_v3_forensics.py             # the eta / eta-prime decomposition, 31 per cent rotation
-python tools/w3_report.py                   # regenerates plans/window3_results.txt
-python figures/w3_figures.py                # Figs. 2 to 4
+cd data                                     # the window-3 tools read and write the
+export PYTHONPATH=../src                    # current folder, so run them from data/
+python ../tools/w3_relaxation_fit.py        # the post-recalibration relaxation, tau = 13.8 min
+python ../tools/w3_v3_forensics.py          # the eta / eta-prime decomposition, 31 per cent rotation
+python ../tools/w3_report.py                # writes window3_results.txt here; it matches
+                                            # plans/window3_results.txt
+python ../figures/w3_figures.py             # Figs. 2 to 4, written here
 ```
+
+### The Physica Scripta manuscript (release `v1.1.0`)
+
+```bash
+pip install numpy scipy matplotlib python-flint   # analysis only
+python tools/paperA_tables.py      # Tables 2 to 4: two-sided certified brackets on the
+                                   # stored simulated probabilities; reproduces all 51
+                                   # numbers of v1.0.0 and exits non-zero otherwise (~30 s)
+python tools/paperA_revision.py    # hardware brackets, the non-contractive pair of
+                                   # Proposition 5, Table 5, the bias study, Table 7
+                                   # (goodness of fit), Table 6 (preparation and readout
+                                   # budget), Table 9 intervals (several minutes)
+python tools/paperA_checks.py      # complete-positivity check and bootstrap (Section 6)
+python tools/paperB_checks.py      # Tables 8 and 9 and the Supplementary Material
+python figures/make_figures_R1.py  # Figures 1 and 2
+python tools/sim_probs.py          # optional: regenerates data/sim_probabilities.json
+                                   # (needs qiskit and qiskit-aer)
+```
+
+`data/paperA_checks.json` is the output of `tools/paperA_checks.py` from which
+the manuscript quotes its complete-positivity check and bootstrap. The
+bootstrap draws binomial counts with numpy's generator from a fixed seed, and
+numpy's binomial sampler has changed between versions, so a rerun on another
+numpy version reproduces those figures within Monte Carlo error rather than
+digit for digit (with numpy 2.5 the index distribution is 11: 46.7 per cent,
+12: 52.9 per cent, against 47.3 and 52.3 in the record). The certified brackets
+and every number in `data/paperA_tables.json` and `data/paperA_revision.json`
+reproduce exactly.
+
+`tools/paperA_cert.py` is the certification itself: verified Clopper-Pearson
+limits, the 72-symbol affine propagation with the entrywise and the norm form
+of the remainder, the NPT test, and the PPT test by Sylvester's criterion, all
+in Arb ball arithmetic at 256 bits. The manuscript's labels map onto the names
+used in this repository as follows: *statistically certified* is
+*certified-given-shots*, and *estimate* is *explorer*.
 
 `gate_validate.py` is the entry point. It is the gate the campaign itself had
 to pass before any new data was trusted, and it is the fastest way for a reader
 to confirm that this repository reproduces the manuscript.
 
-Certified-given-shots quantities additionally need `python-flint>=0.9`.
+Certified-given-shots quantities additionally need `python-flint>=0.9`; in
+this repository they are produced by `tools/paperA_cert.py` and the scripts
+that import it.
 Re-submitting to hardware needs `qiskit`, `qiskit-ibm-runtime` and, for the
 gate-set tomography, `pygsti>=0.10.2`; none of that is required to reproduce a
 published number.
+
+### Known issues, as of `v1.1.0`
+
+* In `v1.0.0` the gate scripts in `gates/` could not find `src/` or `data/`
+  when run as documented; `v1.1.0` adds the paths, and changes nothing else in
+  them.
+* `gates/w3_gate_unittest.py` currently reports case (c), "half step: optimum
+  at grid edge", as failing: the gate writes the angle where the test expects it
+  to refuse. The same result is obtained with the unmodified `v1.0.0` script.
+  It has not been investigated for this release. The decision the gate made on
+  the real data is recorded in `data/rung11b_result*.json` and does not depend
+  on this test.
 
 ## The gates
 
@@ -79,7 +141,8 @@ jobs already in flight, since execution seconds bill asynchronously.
 
 Hardware numbers are labelled **explorer** throughout: float64, SPAM-inclusive,
 single calibration epoch, no error mitigation. Certified brackets are interval
-arithmetic and live in the companion repository.
+arithmetic and, from `v1.1.0`, are produced in this repository by
+`tools/paperA_cert.py`.
 
 Raw provider-format job dumps (about 24 MB) are omitted; every quantity the
 paper uses is distilled into the `p0` click probabilities of

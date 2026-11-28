@@ -7,14 +7,15 @@ authors:
     orcid: "https://orcid.org/0000-0003-4657-8636"
     affiliation: "Tel Aviv University"
 license: MIT
-version: 1.0.0
-date-released: 2026-08-25
+version: 1.1.0
+doi: "10.5281/zenodo.22099859"
+date-released: 2026-11-28
 preferred-citation:
   type: article
-  title: "One round is enough: certified entanglement-breaking indices from single-round tomography"
+  title: "Certified entanglement-breaking index of a repeated-interaction channel from single-round tomography"
   authors:
     - family-names: Kopel
       given-names: Eran
       orcid: "https://orcid.org/0000-0003-4657-8636"
   year: 2026
-  journal: "submitted to Physical Review A"
+  journal: "submitted to Physica Scripta"

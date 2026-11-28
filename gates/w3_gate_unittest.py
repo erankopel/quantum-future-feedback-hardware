@@ -4,6 +4,14 @@ result cannot pass by luck of the seed (which is how the first self-test
 missed the grid-edge bug)."""
 import numpy as np, json, ast
 from scipy.linalg import polar
+import os as _os, sys as _sys
+_HERE = _os.path.dirname(_os.path.abspath(__file__))
+_SRC = _os.path.join(_HERE, "..", "src")
+if _os.path.isdir(_SRC):
+    _sys.path.insert(0, _SRC)          # repository layout: modules live in src/
+_DATA = _os.path.join(_HERE, "..", "data")
+if _os.path.isdir(_DATA) and not _os.path.exists("rung2_result.json"):
+    _os.chdir(_DATA)                   # repository layout: result files live in data/
 import paper7_core as C, w3_vfit as V
 
 RIN={"z+":[0,0,1.],"z-":[0,0,-1.],"x+":[1.,0,0],"x-":[-1.,0,0],"y+":[0,1.,0],"y-":[0,-1.,0]}

@@ -1,7 +1,7 @@
 {
   "upload_type": "software",
   "title": "quantum-future-feedback-hardware: pre-registered hardware campaigns, code and data for certified entanglement-breaking indices from single-round tomography",
-  "description": "<p>Research code, count data, pre-registered plans and machine-checkable gates accompanying <strong>Paper VII</strong> &mdash; <em>One round is enough: certified entanglement-breaking indices from single-round tomography</em>.</p><p>The paper measures the entanglement-breaking index of a thermal collision feedback loop from a single round of tomography, carrying exact binomial intervals through the composition so that the resulting integer is proved rather than fitted, and then tests the construction on hardware across three pre-registered campaigns on one superconducting device (1704 seconds of quantum processor time in total).</p><p>The deposit carries every count, job record and calibration snapshot behind every number in the paper; the pre-registered plans with each amendment dated against the data it had or had not seen; the executable gates that ran before any submission, including the analysis gate that re-derives the series' own published numbers from stored counts and exits non-zero if they do not reproduce; the QPU-second ledgers for all three windows, so the cost of each experiment and the budget guard that bounded it can be audited against the reported totals; and the synthetic unit tests that exercised the decision gate on six cases over eight noise seeds each before it was used on data.</p><p>No data were excluded. Raw provider-format job dumps are omitted for size; every quantity the paper uses is distilled into the stored click probabilities of the result files.</p>",
+  "description": "<p>Research code, count data, pre-registered plans and machine-checkable gates accompanying <em>Certified entanglement-breaking index of a repeated-interaction channel from single-round tomography</em> (E. Kopel, submitted to Physica Scripta, manuscript PHYSSCR-157679). Version 1.0.0 accompanied an earlier, longer manuscript of the same work; version 1.1.0 adds the full certification code with two-sided brackets, the regenerated certified tables, the analyses added in revision (hardware brackets, the bias of the point estimate, a goodness-of-fit test of the isotropic noise model, and a preparation and readout error budget) and the figure script. No data file of version 1.0.0 was changed.</p><p>The paper bounds the entanglement-breaking index of a qubit collision channel from a single round of tomography, carrying exact binomial intervals through the composition in affine arithmetic so that the resulting integer is proved rather than fitted, and applies the construction to hardware runs on one superconducting device (1704 seconds of quantum processor time in total, across three pre-registered campaigns).</p><p>The deposit carries every count, job record and calibration snapshot behind every number in the paper; the pre-registered plans with each amendment dated against the data it had or had not seen; the executable gates that ran before any submission, including the analysis gate that re-derives the published numbers from stored counts and exits non-zero if they do not reproduce; the QPU-second ledgers for all three windows; and the synthetic unit tests of the decision gate.</p><p>No data were excluded. Raw provider-format job dumps are omitted for size; every quantity the paper uses is distilled into the stored click probabilities of the result files.</p>",
   "creators": [
     {
       "name": "Kopel, Eran",
@@ -22,8 +22,10 @@
     "superconducting qubits",
     "interval arithmetic",
     "pre-registration",
-    "reproducible research"
+    "reproducible research",
+    "affine arithmetic",
+    "verified numerics"
   ],
   "language": "eng",
-  "version": "1.0.0"
+  "version": "1.1.0"
 }

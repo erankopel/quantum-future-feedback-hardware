@@ -4,6 +4,14 @@ pair, push them through w3_vfit exactly as rung11b analyze will, and check the
 gate under (a) a true localised Z error, (b) the null, (c) a drift artefact."""
 import json, ast, numpy as np
 from scipy.linalg import polar
+import os as _os, sys as _sys
+_HERE = _os.path.dirname(_os.path.abspath(__file__))
+_SRC = _os.path.join(_HERE, "..", "src")
+if _os.path.isdir(_SRC):
+    _sys.path.insert(0, _SRC)          # repository layout: modules live in src/
+_DATA = _os.path.join(_HERE, "..", "data")
+if _os.path.isdir(_DATA) and not _os.path.exists("rung2_result.json"):
+    _os.chdir(_DATA)                   # repository layout: result files live in data/
 import paper7_core as C, w3_vfit as V
 
 rng = np.random.default_rng(23)
