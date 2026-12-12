@@ -7,9 +7,9 @@ authors:
     orcid: "https://orcid.org/0000-0003-4657-8636"
     affiliation: "Tel Aviv University"
 license: MIT
-version: 1.1.0
+version: 1.2.0
 doi: "10.5281/zenodo.22099859"
-date-released: 2026-11-28
+date-released: 2026-12-12
 preferred-citation:
   type: article
   title: "Certified entanglement-breaking index of a repeated-interaction channel from single-round tomography"

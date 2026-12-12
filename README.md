@@ -8,7 +8,7 @@ hardware campaigns of the future-referential feedback series.
 > **Certified entanglement-breaking index of a repeated-interaction channel
 > from single-round tomography**
 > Eran Kopel (Tel Aviv University), submitted to *Physica Scripta*
-> (manuscript PHYSSCR-157679, revision 1)
+> (manuscript PHYSSCR-157679, revision 2)
 
 Release `v1.0.0` accompanied an earlier, longer manuscript of the same work
 ("Paper VII"). Release `v1.1.0` adds everything the revised manuscript needs:
@@ -16,7 +16,9 @@ the full certification code (two-sided brackets, both forms of the remainder),
 the regenerated certified tables, the analyses added in revision, and the
 figure script. No data file of `v1.0.0` was changed; the only new data file is
 `data/sim_probabilities.json`, plus the result files written by the new
-scripts.
+scripts. Release `v1.2.0` adds the checks of the second revision
+(`tools/paperA_R2_checks.py`, `figures/make_figures_R2.py`) and the two
+provider files they read (`data/raw/`); no earlier file was changed.
 
 Companion to [`quantum-future-feedback`](https://github.com/erankopel/quantum-future-feedback),
 which carries the theory and machine-verified certificates of Papers I and II.
@@ -81,6 +83,28 @@ python tools/sim_probs.py          # optional: regenerates data/sim_probabilitie
                                    # (needs qiskit and qiskit-aer)
 ```
 
+### Second revision (release `v1.2.0`)
+
+```bash
+pip install numpy scipy matplotlib python-flint qiskit   # qiskit only to read QPY circuits
+python tools/paperA_R2_checks.py   # Tables 2, 4, 5 and Figure 2(a) with whole-number counts
+                                   # and verified Clopper-Pearson limits (all entries must equal
+                                   # the deposited ones), the uniform upper end of Appendix B,
+                                   # timings, per-shot tests of Assumption (S), the injected-phase
+                                   # simulation of Section 7.4 and the stability of the gate-set
+                                   # bootstrap; writes data/paperA_R2_checks.json and exits
+                                   # non-zero on any mismatch (about 4 minutes on two cores)
+python figures/make_figures_R2.py  # Figures 3 and 4 of the second revision
+```
+
+`data/raw/` holds two provider files that the second-revision checks read: the
+result of job `da5vbee1vhnc73fmj5i0` (the 4096-shot run, with the outcome of
+every shot) and the submission record of job `da6oc9bsq5js73bj0c2g` (the first
+in-loop correction job, with the executed circuits in QPY). They are as
+returned by the provider, except that the user identifier in the submission
+record is replaced by `REDACTED-USER`. Timings in the result file depend on the
+machine.
+
 `data/paperA_checks.json` is the output of `tools/paperA_checks.py` from which
 the manuscript quotes its complete-positivity check and bootstrap. The
 bootstrap draws binomial counts with numpy's generator from a fixed seed, and
@@ -109,7 +133,7 @@ Re-submitting to hardware needs `qiskit`, `qiskit-ibm-runtime` and, for the
 gate-set tomography, `pygsti>=0.10.2`; none of that is required to reproduce a
 published number.
 
-### Known issues, as of `v1.1.0`
+### Known issues, as of `v1.2.0`
 
 * In `v1.0.0` the gate scripts in `gates/` could not find `src/` or `data/`
   when run as documented; `v1.1.0` adds the paths, and changes nothing else in
